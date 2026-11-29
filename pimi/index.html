@@ -1,57 +1,78 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A home for your swarm. Build, test, and review together.">
-  <meta name="theme-color" content="#faf7f6">
+  <meta name="description" content="A home for your swarm. Chat with your agents, track their work, and review the changes in one app.">
+  <meta name="theme-color" content="#100c15">
   <link rel="canonical" href="https://1ikeadragon.github.io/pimi/">
-  <link rel="icon" href="icon.png">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="icon" href="icon.png" type="image/png">
   <link rel="preload" href="fonts/caveat-brush-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{var t=localStorage.getItem('pimi-site-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
-  <link rel="stylesheet" href="site.css?v=42">
-  <link rel="stylesheet" href="showcase.css?v=38">
-  <link rel="stylesheet" href="real-showcase.css?v=39">
-  <script type="module" src="showcase.js?v=42"></script>
-  <title>Your swarm’s best friend</title>
+  <link rel="preload" href="ascii/milky-way.avif" as="image" type="image/avif">
+  <link rel="stylesheet" href="real-showcase.css?v=43">
+  <link rel="stylesheet" href="landing.css?v=1">
+  <script type="module" src="landing.js?v=1"></script>
+  <title>Pimi · Your swarm’s best friend</title>
 </head>
 <body>
-  <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch color theme" hidden>
-    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a8 8 0 0 1-11-11 8.5 8.5 0 1 0 11 11Z"/></svg>
-    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
-  </button>
-  <main>
-    <section class="hero wrap" aria-labelledby="headline">
-      <p class="brand"><img src="icon.png" width="38" height="38" alt="">Pimi</p>
-      <h1 id="headline">Your swarm’s best friend.</h1>
-      <p class="lede">A home for your swarm. Build, test, and review together.</p>
-      <div class="downloads">
-        <a class="download download-macos" href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-macOS-arm64.dmg">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <!-- Apple silhouette from Simple Icons. -->
-            <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
-          </svg>
-          <span class="download-label">Download for macOS</span>
-        </a>
-        <a class="download download-windows" href="https://github.com/1ikeadragon/pimi/releases/download/pimi-all-v0.17.38/Pimi-Windows-x64.exe">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 11 4.4v7.1H3Zm9-1.2L22 3v8.5H12ZM3 12.5h8v7.1L3 18.5Zm9 0h10V21l-10-1.3Z"/></svg>
-          <span class="download-label">Download for Windows</span>
-        </a>
-        <a class="download download-android" href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-Android-arm64.apk">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>
-          <span class="download-label">Download for Android</span>
-        </a>
+  <div class="cursor" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">Pimi</a>
+    <nav aria-label="Sections">
+      <a href="#orchestrate">Agents</a>
+      <a href="#build-review">IDE</a>
+      <a href="#review">Review</a>
+      <a href="#usage">Usage</a>
+      <a class="topbar-cta" href="#download">Download</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="headline">
+      <canvas class="ascii-field" data-src="ascii/milky-way.avif" data-tone="pink" aria-hidden="true"></canvas>
+      <div class="hero-veil" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow" data-reveal><span class="pulse"></span>A home for your swarm</p>
+        <h1 id="headline" data-split>Your swarm’s <em>best friend.</em></h1>
+        <p class="lede" data-reveal>Chat with your agents, track their work, and review the changes in one app.</p>
+        <div class="downloads" data-reveal>
+          <a class="download download-macos is-primary" data-magnetic href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-macOS-arm64.dmg">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+            <span>Download for macOS</span>
+          </a>
+          <a class="download download-windows" data-magnetic href="https://github.com/1ikeadragon/pimi/releases/download/pimi-all-v0.17.38/Pimi-Windows-x64.exe">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 11 4.4v7.1H3Zm9-1.2L22 3v8.5H12ZM3 12.5h8v7.1L3 18.5Zm9 0h10V21l-10-1.3Z"/></svg>
+            <span>Windows</span>
+          </a>
+          <a class="download download-android" data-magnetic href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-Android-arm64.apk">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>
+            <span>Android</span>
+          </a>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#overview" aria-label="Scroll to the tour"><span></span></a>
+    </section>
+
+    <section class="overview" id="overview" aria-label="Pimi in action">
+      <div class="overview-tilt">
+        <div id="overview-window" aria-label="Explore Pimi from desktop to mobile"></div>
       </div>
     </section>
 
-    <section class="overview" aria-label="Pimi in action">
-      <div class="overview-frame">
-        <div id="overview-window" aria-label="Explore Pimi from desktop to mobile"></div>
-      </div>
-      <div class="overview-bottom">
+    <section class="marquee" aria-label="What Pimi does">
+      <div class="marquee-row" data-speed="1"><span>Chat · Tasks · Review · Agents · Memory · Spaces · Automations · IDE · Usage ·&nbsp;</span></div>
+      <div class="marquee-row is-outline" data-speed="-1.4"><span>Claude Code · Codex · OpenCode · Copilot · Pi · Desktop · Phone ·&nbsp;</span></div>
+    </section>
+
+    <div class="feature-stories" id="feature-showcases"></div>
+
+    <section class="finale" id="download" aria-labelledby="finale-title">
+      <canvas class="ascii-field" data-src="ascii/athena.avif" data-tone="cream" aria-hidden="true"></canvas>
+      <div class="hero-veil" aria-hidden="true"></div>
+      <div class="finale-copy">
         <button type="button" class="pet" aria-label="Pet Pimi">
           <svg viewBox="0 0 128 118" aria-hidden="true">
-            <ellipse cx="67" cy="108" rx="45" ry="6" fill="currentColor" opacity=".09"/>
+            <ellipse cx="67" cy="108" rx="45" ry="6" fill="currentColor" opacity=".18"/>
             <g class="pet-tail">
               <path d="M92 95c20-8 32-25 24-40-5-9-16-10-23-5 8 0 12 8 6 13-5 3-9 1-11-5-4 8-2 17 4 23Z" fill="#f2eadb" stroke="#252326" stroke-width="1.9" stroke-linejoin="round"/>
               <path d="M105 53c7 4 7 11 3 17-3 4-7 6-12 7" fill="none" stroke="#fffdf8" stroke-width="2.2" stroke-linecap="round"/>
@@ -73,17 +94,22 @@
             <path class="pet-heart" d="M105 26c-11-7-4-15 0-10 4-5 11 3 0 10Z" fill="currentColor"/>
           </svg>
         </button>
+        <h2 id="finale-title" data-split>Bring the swarm <em>home.</em></h2>
+        <div class="downloads" data-reveal>
+          <a class="download is-primary" data-magnetic href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-macOS-arm64.dmg"><span>Download for macOS</span></a>
+          <a class="download" data-magnetic href="https://github.com/1ikeadragon/pimi/releases/download/pimi-all-v0.17.38/Pimi-Windows-x64.exe"><span>Windows</span></a>
+          <a class="download" data-magnetic href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-Android-arm64.apk"><span>Android</span></a>
+        </div>
       </div>
     </section>
-
-    <div class="feature-stories" id="feature-showcases"></div>
-    <div class="site-bottom wrap">
-      <footer>
+    <footer class="site-footer">
+      <span class="brand"><img src="mark.svg" width="22" height="22" alt="">Pimi</span>
+      <nav aria-label="Links">
         <a href="https://x.com/iminurputer">Twitter / X</a>
         <a href="https://www.linkedin.com/in/debxrshi">LinkedIn</a>
         <a href="LICENSE.txt">License</a>
-      </footer>
-    </div>
+      </nav>
+    </footer>
   </main>
 </body>
 </html>
