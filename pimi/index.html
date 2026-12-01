@@ -1,115 +1,341 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A home for your swarm. Chat with your agents, track their work, and review the changes in one app.">
-  <meta name="theme-color" content="#100c15">
+  <meta name="description" content="One local-first workspace for Claude Code, Codex, Antigravity, OpenCode, Copilot, and Pi — with git worktrees, autonomous Goal & Autoresearch loops, cross-repo PR review, and E2E-encrypted mobile control.">
+  <meta name="theme-color" content="#0b0b0e">
+  <meta property="og:title" content="Pimi — One workspace for every coding agent">
+  <meta property="og:description" content="Run Claude Code, Codex, Antigravity, OpenCode, Copilot, and Pi side by side — with isolated worktrees, Goal Mode, Autoresearch, PR review, and E2E-encrypted mobile control.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://1ikeadragon.github.io/pimi/">
   <link rel="canonical" href="https://1ikeadragon.github.io/pimi/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="icon" href="icon.png" type="image/png">
-  <link rel="preload" href="fonts/caveat-brush-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="ascii/milky-way.avif" as="image" type="image/avif">
-  <link rel="stylesheet" href="real-showcase.css?v=43">
-  <link rel="stylesheet" href="landing.css?v=1">
-  <script type="module" src="landing.js?v=1"></script>
-  <title>Pimi · Your swarm’s best friend</title>
+  <script>
+    try {
+      var saved = localStorage.getItem('pimi-site-theme');
+      var dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <link rel="stylesheet" href="real-showcase.css?v=45">
+  <link rel="stylesheet" href="landing.css?v=3">
+  <script type="module" src="landing.js?v=3"></script>
+  <title>Pimi — One workspace for every coding agent</title>
 </head>
 <body>
-  <div class="cursor" aria-hidden="true"></div>
-  <header class="topbar">
-    <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">Pimi</a>
-    <nav aria-label="Sections">
-      <a href="#orchestrate">Agents</a>
-      <a href="#build-review">IDE</a>
-      <a href="#review">Review</a>
-      <a href="#usage">Usage</a>
-      <a class="topbar-cta" href="#download">Download</a>
-    </nav>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <img src="mark.svg" width="26" height="26" alt="">
+        <span>Pimi</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#orchestration">Swarm</a>
+        <a href="#autonomy">Autonomy</a>
+        <a href="#review">Code &amp; Review</a>
+        <a href="#context">Spaces</a>
+        <a href="#usage">Usage</a>
+        <a href="#mobile">Mobile</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="icon-link" href="https://github.com/1ikeadragon/pimi" target="_blank" rel="noreferrer" aria-label="Pimi on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+        <button class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false" title="Switch theme">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a8 8 0 0 1-11-11 8.5 8.5 0 1 0 11 11Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+        </button>
+        <a class="nav-cta" href="#download">Download</a>
+      </div>
+    </div>
   </header>
+
   <main id="top">
-    <section class="hero" aria-labelledby="headline">
-      <canvas class="ascii-field" data-src="ascii/milky-way.avif" data-tone="pink" aria-hidden="true"></canvas>
-      <div class="hero-veil" aria-hidden="true"></div>
+    <section class="hero wrap" aria-labelledby="headline">
       <div class="hero-copy">
-        <p class="eyebrow" data-reveal><span class="pulse"></span>A home for your swarm</p>
-        <h1 id="headline" data-split>Your swarm’s <em>best friend.</em></h1>
-        <p class="lede" data-reveal>Chat with your agents, track their work, and review the changes in one app.</p>
-        <div class="downloads" data-reveal>
-          <a class="download download-macos is-primary" data-magnetic href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-macOS-arm64.dmg">
+        <p class="eyebrow">Free &amp; source-available · Local-first daemon</p>
+        <h1 id="headline">One workspace for every coding agent.</h1>
+        <p class="lede">
+          Run Claude Code, Codex, Antigravity, OpenCode, Copilot, and Pi side by side — with isolated git worktrees, autonomous Goal &amp; Autoresearch loops, cross-repo PR review, and E2E-encrypted mobile control.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-macOS-arm64.dmg">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
             <span>Download for macOS</span>
           </a>
-          <a class="download download-windows" data-magnetic href="https://github.com/1ikeadragon/pimi/releases/download/pimi-all-v0.17.38/Pimi-Windows-x64.exe">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 11 4.4v7.1H3Zm9-1.2L22 3v8.5H12ZM3 12.5h8v7.1L3 18.5Zm9 0h10V21l-10-1.3Z"/></svg>
-            <span>Windows</span>
-          </a>
-          <a class="download download-android" data-magnetic href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-Android-arm64.apk">
+          <a class="btn btn-secondary" href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-Android-arm64.apk">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>
-            <span>Android</span>
+            <span>Android APK</span>
+          </a>
+          <a class="btn btn-secondary" href="#download">
+            <span>iOS &amp; Linux SSH</span>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/1ikeadragon/pimi" target="_blank" rel="noreferrer">
+            <span>Source on GitHub</span>
           </a>
         </div>
+        <p class="hero-meta">
+          Apple Silicon macOS · Android · iOS (SideStore) · Remote Linux daemon over SSH · Uses your own CLI logins
+        </p>
       </div>
-      <a class="scroll-hint" href="#overview" aria-label="Scroll to the tour"><span></span></a>
-    </section>
 
-    <section class="overview" id="overview" aria-label="Pimi in action">
-      <div class="overview-tilt">
-        <div id="overview-window" aria-label="Explore Pimi from desktop to mobile"></div>
+      <div class="hero-stage-shell">
+        <div id="overview-window" aria-label="Interactive tour of Pimi desktop and mobile"></div>
+      </div>
+
+      <div class="provider-bar" aria-label="Supported agent providers">
+        <span class="provider-label">Works natively with</span>
+        <ul class="provider-list">
+          <li>Claude Code</li>
+          <li>Codex</li>
+          <li>Antigravity <span class="tag-mono">ACP</span></li>
+          <li>OpenCode</li>
+          <li>GitHub Copilot</li>
+          <li>Pi</li>
+          <li>Custom CLI &amp; ACP</li>
+        </ul>
       </div>
     </section>
 
-    <section class="marquee" aria-label="What Pimi does">
-      <div class="marquee-row" data-speed="1"><span>Chat · Tasks · Review · Agents · Memory · Spaces · Automations · IDE · Usage ·&nbsp;</span></div>
-      <div class="marquee-row is-outline" data-speed="-1.4"><span>Claude Code · Codex · OpenCode · Copilot · Pi · Desktop · Phone ·&nbsp;</span></div>
+    <section class="pillars wrap" aria-label="Why Pimi">
+      <article class="pillar">
+        <span class="pillar-num">01</span>
+        <h2>Stop babysitting terminal tabs.</h2>
+        <p>Every chat owns its git worktree, terminals, browser tabs, and subagents. Ask another provider for a second opinion, or split work across parallel models in one thread without merge collisions.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar-num">02</span>
+        <h2>Hand off outcomes, not one-shot prompts.</h2>
+        <p>Type <code>/goal</code> to run fresh-context iterations gated by your test suite and an independent adversarial verifier. Or launch <strong>Autoresearch</strong> to explore git-worktree experiments scored by a frozen evaluator.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar-num">03</span>
+        <h2>Your machine. Your keys. Your phone.</h2>
+        <p>Agents execute locally on your Mac or Linux server over SSH using your own logins. Pair your phone via QR over an end-to-end encrypted relay — approve permissions, read diffs, and steer runs anywhere.</p>
+      </article>
     </section>
 
-    <div class="feature-stories" id="feature-showcases"></div>
+    <section class="chapter wrap" id="orchestration" aria-labelledby="h-orchestration">
+      <div class="chapter-head">
+        <span class="kicker">01 · Orchestration</span>
+        <h2 id="h-orchestration">One conversation. Your whole swarm.</h2>
+        <p>Launch subagents across providers, monitor every active thread on the Agent Grid, and track deliverables on a live Tasks board linked directly to chats and pull requests.</p>
+      </div>
+      <div class="chapter-stage" id="deck-orchestration"></div>
+    </section>
 
-    <section class="finale" id="download" aria-labelledby="finale-title">
-      <canvas class="ascii-field" data-src="ascii/athena.avif" data-tone="cream" aria-hidden="true"></canvas>
-      <div class="hero-veil" aria-hidden="true"></div>
-      <div class="finale-copy">
-        <button type="button" class="pet" aria-label="Pet Pimi">
-          <svg viewBox="0 0 128 118" aria-hidden="true">
-            <ellipse cx="67" cy="108" rx="45" ry="6" fill="currentColor" opacity=".18"/>
-            <g class="pet-tail">
-              <path d="M92 95c20-8 32-25 24-40-5-9-16-10-23-5 8 0 12 8 6 13-5 3-9 1-11-5-4 8-2 17 4 23Z" fill="#f2eadb" stroke="#252326" stroke-width="1.9" stroke-linejoin="round"/>
-              <path d="M105 53c7 4 7 11 3 17-3 4-7 6-12 7" fill="none" stroke="#fffdf8" stroke-width="2.2" stroke-linecap="round"/>
-            </g>
-            <path d="M35 71c-12 8-15 22-7 31 4 4 17 5 23 2 9 5 29 4 37 0 10 2 17-3 17-9-1-10-9-21-21-28Z" fill="#f5eee2" stroke="#252326" stroke-width="1.9"/>
-            <path d="M48 71c-9 6-14 15-9 24 3 6 8 6 13 9l6-5 6 5 7-6c10-5 11-17 4-26Z" fill="#fffefa"/>
-            <path d="M33 103c4-3 10-3 14-1m35 2c4-3 9-3 14-1" fill="none" stroke="#383433" stroke-width="1.5" stroke-linecap="round"/>
-            <g class="pet-head">
-              <path d="M34 41c-2-7-1-20 3-29 7 3 14 9 17 15 6-2 12-2 18 0 5-7 11-12 18-14 4 9 4 20 1 29 7 5 11 12 9 20l-4-1 2 7-6-1-1 6-6-1c-6 8-14 11-22 9-10 2-18-1-24-8l-7 2-1-6-6 1 3-7-5 1c-1-9 4-17 11-23Z" fill="#fffefa" stroke="#252326" stroke-width="1.9" stroke-linejoin="round"/>
-              <path d="M39 21c-1 6-1 12 1 17l10-6c-3-5-6-8-11-11Zm48 1c1 6 0 12-2 17l-9-6c3-5 7-9 11-11Z" fill="#ded0bf"/>
-              <path d="M32 59c4-4 11-6 17-3 5 2 9 0 14-4 5 4 9 6 14 4 7-3 14 0 17 4l-5 9-6-1c-4 6-11 10-20 9-11 1-16-3-21-9l-6 1Z" fill="#f3ecdf"/>
-              <path d="M48 40q6-4 12-4m6 0q7 0 12 4" fill="none" stroke="#e2d8c9" stroke-width="2" stroke-linecap="round"/>
-              <g class="pet-eyes" fill="#252326"><ellipse cx="47" cy="51" rx="3.3" ry="4"/><ellipse cx="79" cy="51" rx="3.3" ry="4"/><circle cx="48" cy="50" r="1" fill="#fffefa"/><circle cx="80" cy="50" r="1" fill="#fffefa"/></g>
-              <path class="pet-happy-eyes" d="M43 52q4-5 8 0m24 0q4-5 8 0" fill="none" stroke="#252326" stroke-width="2" stroke-linecap="round"/>
-              <path d="M58 59q5-3 10 0c1 3-2 6-5 6s-6-3-5-6Z" fill="#252326"/>
-              <path class="pet-mouth" d="M54 65q4 5 9 1 5 4 9-1" fill="none" stroke="#383433" stroke-width="1.5" stroke-linecap="round"/>
-              <g class="pet-smile"><path d="M53 65q10 7 20 0c0 9-4 13-10 13s-10-4-10-13Z" fill="#302c2d"/><path d="M58 74q5-5 10 0-5 6-10 0Z" fill="#d7c7bc"/></g>
-            </g>
-            <path class="pet-heart" d="M105 26c-11-7-4-15 0-10 4-5 11 3 0 10Z" fill="currentColor"/>
-          </svg>
-        </button>
-        <h2 id="finale-title" data-split>Bring the swarm <em>home.</em></h2>
-        <div class="downloads" data-reveal>
-          <a class="download is-primary" data-magnetic href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-macOS-arm64.dmg"><span>Download for macOS</span></a>
-          <a class="download" data-magnetic href="https://github.com/1ikeadragon/pimi/releases/download/pimi-all-v0.17.38/Pimi-Windows-x64.exe"><span>Windows</span></a>
-          <a class="download" data-magnetic href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-Android-arm64.apk"><span>Android</span></a>
+    <section class="chapter wrap" id="autonomy" aria-labelledby="h-autonomy">
+      <div class="chapter-head">
+        <span class="kicker">02 · Autonomy</span>
+        <h2 id="h-autonomy">Goal Mode, Autoresearch, and scheduled workflows.</h2>
+        <p>Give Pimi a plain-English objective and let it iterate with real verification — whether shipping a multi-hour engineering task, optimizing a benchmark, or running recurring PR workflows.</p>
+      </div>
+      <div class="autonomy-grid">
+        <article class="feature-card">
+          <div class="card-top">
+            <span class="card-badge">/goal</span>
+            <span class="card-meta">Native</span>
+          </div>
+          <h3>Goal Mode</h3>
+          <p>Start right from chat with a single prompt. Each iteration starts with fresh context, auto-discovers criteria and verification commands, passes an independent adversarial verifier before finishing, and lets you steer live from the composer bar.</p>
+        </article>
+        <article class="feature-card">
+          <div class="card-top">
+            <span class="card-badge">Autoresearch</span>
+            <span class="card-meta">Built-in</span>
+          </div>
+          <h3>Evolutionary research lab</h3>
+          <p>Grow a tree of isolated git-worktree candidates for ML training, evals, and systems optimization. Includes GPU slot isolation, zero-copy shared paths for datasets and weights, noise-aware selection, and live steering.</p>
+        </article>
+        <article class="feature-card">
+          <div class="card-top">
+            <span class="card-badge">Flows &amp; Attack</span>
+            <span class="card-meta">DAG + QA</span>
+          </div>
+          <h3>Automations &amp; Attack Mode</h3>
+          <p>Run multi-agent DAG workflows on cron schedules or GitHub PR events with pass/fail judge gates. Or launch Attack runs to red-team and QA your own apps with real browser and desktop tools.</p>
+        </article>
+      </div>
+      <div class="chapter-stage" id="deck-autonomy"></div>
+    </section>
+
+    <section class="chapter wrap" id="review" aria-labelledby="h-review">
+      <div class="chapter-head">
+        <span class="kicker">03 · Code &amp; Review</span>
+        <h2 id="h-review">Read, annotate, and review across repos.</h2>
+        <p>Jump to references inside the built-in editor, highlight any line to drop an annotation straight into your agent’s chat, and review worktree diffs and GitHub PRs side by side.</p>
+      </div>
+      <div class="chapter-stage" id="deck-review"></div>
+    </section>
+
+    <section class="chapter wrap" id="context" aria-labelledby="h-context">
+      <div class="chapter-head">
+        <span class="kicker">04 · Context &amp; Visuals</span>
+        <h2 id="h-context">Spaces, shared memory, and live inline visuals.</h2>
+        <p>Pin papers, links, notes, and architecture drawings to an infinite Spaces canvas that agents read directly. Share project rules across every provider, customize agent profiles, and render interactive charts and diagrams inline.</p>
+      </div>
+      <div class="chapter-stage" id="deck-context"></div>
+    </section>
+
+    <section class="chapter wrap" id="usage" aria-labelledby="h-usage">
+      <div class="chapter-head">
+        <span class="kicker">05 · Usage &amp; Recap</span>
+        <h2 id="h-usage">See what went in. And what shipped.</h2>
+        <p>Watch live provider limits, inspect token and estimated cost timelines across Claude Code, Codex, and OpenCode sessions (including runs outside Pimi), and review weekly shipped recaps.</p>
+      </div>
+      <div class="chapter-usage" id="usage-window"></div>
+    </section>
+
+    <section class="chapter wrap" id="mobile" aria-labelledby="h-mobile">
+      <div class="chapter-head">
+        <span class="kicker">06 · Anywhere</span>
+        <h2 id="h-mobile">Desktop, Linux SSH, and pocket control.</h2>
+        <p>Keep heavy builds on your Mac or remote Linux box over SSH. Pair Android or iOS in ten seconds with a QR scan over the free, zero-knowledge E2E encrypted relay — or self-host your own.</p>
+      </div>
+      <div class="mobile-layout">
+        <div class="mobile-stage" id="deck-mobile"></div>
+        <div class="mobile-notes">
+          <div class="note-item">
+            <h3>End-to-end encrypted relay</h3>
+            <p>Traffic between your phone and desktop is encrypted end to end — the relay never sees your prompts, code, or credentials. Pair on local Wi-Fi, over Tailscale, or host your own relay.</p>
+          </div>
+          <div class="note-item">
+            <h3>Remote Linux servers over SSH</h3>
+            <p>Point Pimi Desktop at any Linux machine over SSH and Pimi installs and manages its daemon there, so agents run beside your GPUs and remote repos.</p>
+          </div>
+          <div class="note-item">
+            <h3>Voice control with Ask Pimi</h3>
+            <p>Dictate tasks, check running agents, pull up Spaces papers, or open diffs hands-free when you step away from the keyboard.</p>
+          </div>
         </div>
       </div>
     </section>
-    <footer class="site-footer">
-      <span class="brand"><img src="mark.svg" width="22" height="22" alt="">Pimi</span>
-      <nav aria-label="Links">
-        <a href="https://x.com/iminurputer">Twitter / X</a>
-        <a href="https://www.linkedin.com/in/debxrshi">LinkedIn</a>
-        <a href="LICENSE.txt">License</a>
-      </nav>
-    </footer>
+
+    <section class="specs wrap" id="capabilities" aria-labelledby="h-specs">
+      <div class="chapter-head">
+        <span class="kicker">Built for real workflows</span>
+        <h2 id="h-specs">Everything wired together, nothing paywalled.</h2>
+      </div>
+      <dl class="spec-grid">
+        <div>
+          <dt>Git worktree isolation</dt>
+          <dd>Cut a branch, check out an existing branch, or pull a GitHub PR into its own worktree in one click so parallel agents never clobber each other.</dd>
+        </div>
+        <div>
+          <dt>Advisor &amp; Committee skills</dt>
+          <dd>Ask another model for a read-only second opinion, or run two different providers independently on a hard bug to compare root causes.</dd>
+        </div>
+        <div>
+          <dt>Encrypted secret vault</dt>
+          <dd>Run commands with stored secrets injected into the process environment without ever exposing values to the model or chat logs.</dd>
+        </div>
+        <div>
+          <dt>Inline diagrams &amp; charts</dt>
+          <dd>Agents render flow diagrams, architecture trees, sequence charts, Vega-Lite plots, and sandboxed interactive HTML directly in chat.</dd>
+        </div>
+        <div>
+          <dt>Extensible plugin SDK</dt>
+          <dd>Add custom providers, usage sources, side-pane panels, tools, hooks, and skills with first-class TypeScript APIs.</dd>
+        </div>
+        <div>
+          <dt>Network activity inspector</dt>
+          <dd>Built-in diagnostics show every outbound request made by Pimi and its plugins so you always know what talks to the network.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="download-section wrap" id="download" aria-labelledby="h-download">
+      <div class="download-header">
+        <span class="kicker">Get Pimi</span>
+        <h2 id="h-download">Free and source-available. Always.</h2>
+        <p>No subscription, no middleman API markup, no account wall. Install locally and bring the agent CLIs you already use.</p>
+      </div>
+      <div class="download-grid">
+        <a class="dl-card dl-card-primary" href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-macOS-arm64.dmg">
+          <div class="dl-card-top">
+            <span class="dl-os">macOS</span>
+            <span class="dl-arch">Apple Silicon · .dmg</span>
+          </div>
+          <strong>Pimi Desktop</strong>
+          <p>Native desktop workspace + local daemon with automatic updates. Ad-hoc signed.</p>
+          <span class="dl-action">Download DMG &rarr;</span>
+        </a>
+        <a class="dl-card" href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-Android-arm64.apk">
+          <div class="dl-card-top">
+            <span class="dl-os">Android</span>
+            <span class="dl-arch">arm64 · .apk</span>
+          </div>
+          <strong>Pimi Mobile</strong>
+          <p>Signed APK. Scan the QR code in Pimi Desktop to chat, review diffs, and approve permissions.</p>
+          <span class="dl-action">Download APK &rarr;</span>
+        </a>
+        <a class="dl-card" href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-iOS-arm64.ipa">
+          <div class="dl-card-top">
+            <span class="dl-os">iOS</span>
+            <span class="dl-arch">arm64 · .ipa</span>
+          </div>
+          <strong>Pimi for SideStore</strong>
+          <p>Unsigned IPA for iPhone and iPad. Sideload via SideStore and pair via QR.</p>
+          <span class="dl-action">Download IPA &rarr;</span>
+        </a>
+        <div class="dl-card dl-card-static">
+          <div class="dl-card-top">
+            <span class="dl-os">Linux Daemon</span>
+            <span class="dl-arch">x64 / arm64</span>
+          </div>
+          <strong>Remote Dev Servers</strong>
+          <p>Pimi Desktop installs this automatically over SSH, or grab a standalone daemon tarball:</p>
+          <div class="dl-inline-links">
+            <a href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-daemon-linux-x64.tar.gz">linux-x64</a>
+            <a href="https://github.com/1ikeadragon/pimi/releases/latest/download/Pimi-daemon-linux-arm64.tar.gz">linux-arm64</a>
+            <a href="https://github.com/1ikeadragon/pimi/releases/latest" target="_blank" rel="noreferrer">All releases</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer wrap">
+    <div class="footer-brand">
+      <button type="button" class="pet" aria-label="Pet Pimi" title="Pet Pimi">
+        <svg viewBox="0 0 128 118" aria-hidden="true">
+          <ellipse cx="67" cy="108" rx="45" ry="6" fill="currentColor" opacity=".12"/>
+          <g class="pet-tail">
+            <path d="M92 95c20-8 32-25 24-40-5-9-16-10-23-5 8 0 12 8 6 13-5 3-9 1-11-5-4 8-2 17 4 23Z" fill="#f2eadb" stroke="#252326" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M105 53c7 4 7 11 3 17-3 4-7 6-12 7" fill="none" stroke="#fffdf8" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <path d="M35 71c-12 8-15 22-7 31 4 4 17 5 23 2 9 5 29 4 37 0 10 2 17-3 17-9-1-10-9-21-21-28Z" fill="#f5eee2" stroke="#252326" stroke-width="2.2"/>
+          <path d="M48 71c-9 6-14 15-9 24 3 6 8 6 13 9l6-5 6 5 7-6c10-5 11-17 4-26Z" fill="#fffefa"/>
+          <g class="pet-head">
+            <path d="M34 41c-2-7-1-20 3-29 7 3 14 9 17 15 6-2 12-2 18 0 5-7 11-12 18-14 4 9 4 20 1 29 7 5 11 12 9 20l-4-1 2 7-6-1-1 6-6-1c-6 8-14 11-22 9-10 2-18-1-24-8l-7 2-1-6-6 1 3-7-5 1c-1-9 4-17 11-23Z" fill="#fffefa" stroke="#252326" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M39 21c-1 6-1 12 1 17l10-6c-3-5-6-8-11-11Zm48 1c1 6 0 12-2 17l-9-6c3-5 7-9 11-11Z" fill="#ded0bf"/>
+            <path d="M32 59c4-4 11-6 17-3 5 2 9 0 14-4 5 4 9 6 14 4 7-3 14 0 17 4l-5 9-6-1c-4 6-11 10-20 9-11 1-16-3-21-9l-6 1Z" fill="#f3ecdf"/>
+            <g class="pet-eyes" fill="#252326"><ellipse cx="47" cy="51" rx="3.4" ry="4.2"/><ellipse cx="79" cy="51" rx="3.4" ry="4.2"/><circle cx="48" cy="50" r="1" fill="#fffefa"/><circle cx="80" cy="50" r="1" fill="#fffefa"/></g>
+            <path class="pet-happy-eyes" d="M43 52q4-5 8 0m24 0q4-5 8 0" fill="none" stroke="#252326" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M58 59q5-3 10 0c1 3-2 6-5 6s-6-3-5-6Z" fill="#252326"/>
+            <path class="pet-mouth" d="M54 65q4 5 9 1 5 4 9-1" fill="none" stroke="#383433" stroke-width="1.8" stroke-linecap="round"/>
+            <g class="pet-smile"><path d="M53 65q10 7 20 0c0 9-4 13-10 13s-10-4-10-13Z" fill="#302c2d"/><path d="M58 74q5-5 10 0-5 6-10 0Z" fill="#d7c7bc"/></g>
+          </g>
+          <path class="pet-heart" d="M105 26c-11-7-4-15 0-10 4-5 11 3 0 10Z" fill="currentColor"/>
+        </svg>
+      </button>
+      <div>
+        <strong>Pimi</strong>
+        <span>PolyForm Noncommercial 1.0.0 · Built by <a href="https://x.com/iminurputer" target="_blank" rel="noreferrer">@iminurputer</a></span>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://github.com/1ikeadragon/pimi" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://github.com/1ikeadragon/pimi/releases/latest" target="_blank" rel="noreferrer">Releases</a>
+      <a href="https://github.com/1ikeadragon/pimi/blob/main/SECURITY.md" target="_blank" rel="noreferrer">Security</a>
+      <a href="https://x.com/iminurputer" target="_blank" rel="noreferrer">X / Twitter</a>
+      <a href="https://www.linkedin.com/in/debxrshi" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="LICENSE.txt">License</a>
+    </nav>
+  </footer>
 </body>
 </html>

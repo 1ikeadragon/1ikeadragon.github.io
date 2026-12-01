@@ -121,18 +121,36 @@ async function createFrame(entry, appearance, {live, onReady}) {
   return {entry,node:frame,world,image,iframe,artifactIframe,osControls,frameHeight,ready:!iframe,onReady};
 }
 
-async function createPlayer(host, entries, {hero=false,live=true,lazy=false}={}) {
+async function createPlayer(host, entries, {hero=false,live=true,lazy=false,labeled=false,autoplay=true}={}) {
   if(!entries.length)throw new Error('No captures are listed for this presentation.');
   host.classList.add('rs-player');
+  if(labeled)host.classList.add('rs-player-labeled');
   const uid='rs-player-'+ ++sequence;
   const stage=element('div','rs-stage');stage.id=uid;
   const controls=element('div','rs-controls');
   const choices=element('div','rs-choices');choices.setAttribute('role','group');choices.setAttribute('aria-label','Choose a scene');
   const caption=element('p','rs-caption');
   const errorLabel=element('p','rs-error');errorLabel.hidden=true;errorLabel.setAttribute('role','status');
-  entries.forEach((entry,index)=>{const button=element('button','rs-choice');button.type='button';button.title=entry.label;button.dataset.index=String(index);button.setAttribute('aria-label',entry.label);button.setAttribute('aria-controls',uid);button.setAttribute('aria-pressed',String(index===0));button.tabIndex=index===0?0:-1;button.append(element('span','rs-dot'));choices.append(button);});
+  entries.forEach((entry,index)=>{
+    const button=element('button',labeled?'rs-choice rs-tab':'rs-choice');
+    button.type='button';button.title=entry.label;button.dataset.index=String(index);
+    button.setAttribute('aria-label',entry.label);button.setAttribute('aria-controls',uid);
+    button.setAttribute('aria-pressed',String(index===0));button.tabIndex=index===0?0:-1;
+    if(labeled){
+      button.textContent=entry.tabLabel||entry.label;
+    }else{
+      button.append(element('span','rs-dot'));
+    }
+    choices.append(button);
+  });
   choices.hidden=entries.length<2;
-  controls.append(choices,caption);host.replaceChildren(stage,controls,errorLabel);
+  if(labeled){
+    controls.append(choices);
+    host.replaceChildren(controls,stage,errorLabel);
+  }else{
+    controls.append(choices,caption);
+    host.replaceChildren(stage,controls,errorLabel);
+  }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const events=new AbortController();
   const timers=new Set();
@@ -144,7 +162,7 @@ async function createPlayer(host, entries, {hero=false,live=true,lazy=false}={})
   function resize(){const width=stage.getBoundingClientRect().width;const height=current?.entry.mobile&&width<650?Math.min(width*1.85,740):(current?.frameHeight??HEIGHT)*width/WIDTH;scale=width/WIDTH;stage.style.height=`${height}px`;stage.style.aspectRatio=`${WIDTH}/${current?.frameHeight??HEIGHT}`;for(const frame of frames){const frameScale=frame.entry.mobile?height/frame.frameHeight:scale;frame.world.style.transform=`scale(${frameScale})`;frame.world.style.left=`${(width-WIDTH*frameScale)/2}px`;frame.world.style.top=`${(height-frame.frameHeight*frameScale)/2}px`;}}
   const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(stage);
   function clearClock(){if(timer){clearTimeout(timer);timers.delete(timer);timer=undefined;}}
-  function schedule(){clearClock();if(destroyed||!current||!active||manual||reduced.matches||entries.length<2)return;timer=sleepTimer(timers,()=>{void show((index+1)%entries.length);},hero?5000:6500);}
+  function schedule(){clearClock();if(destroyed||!current||!active||manual||!autoplay||reduced.matches||entries.length<2)return;timer=sleepTimer(timers,()=>{void show((index+1)%entries.length);},hero?5000:6500);}
   function nativeActivity(){
     for(const frame of frames)if(frame.iframe)post(frame.iframe,{type:'pimi-workspace-layout',layout:active&&frame===current?'inline':'hidden'});
   }
@@ -244,6 +262,20 @@ export async function mountRealHero(node){
   mounted.get(node)?.destroy();
   const all=await manifest();const entries=HERO.filter(id=>all.has(id)).map(id=>all.get(id));
   const player=await createPlayer(node,entries,{hero:true,live:true});mounted.set(node,player);return player;
+}
+export async function mountSceneDeck(node, items, options = {}){
+  mounted.get(node)?.destroy();
+  const all=await manifest();
+  const entries=[];
+  for(const item of items){
+    const id=typeof item==='string'?item:item.id;
+    const base=all.get(id);
+    if(!base)continue;
+    entries.push(typeof item==='string'?base:{...base,tabLabel:item.label||base.label});
+  }
+  if(!entries.length)return null;
+  const player=await createPlayer(node,entries,{hero:Boolean(options.hero),live:options.live??true,lazy:options.lazy??true,labeled:options.labeled??true,autoplay:options.autoplay??false});
+  mounted.set(node,player);return player;
 }
 export async function mountRealFeatures(node){
   mounted.get(node)?.destroy();
